@@ -4,45 +4,166 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Kanban Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <main>
-        <nav>
-            <div class="left">kanban</div>
-            <div class="right"><button class="add-new-task-btn">Add New Task</button></div>
-        </nav>
-        <section class="board">
-            <div class="task-column" id="todo">
-                <div class="heading">
-                    <div class="left">TO-DO</div>
-                    <div class="right">count</div>
+        <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-layer-group"></i>
                 </div>
+                <h2>Kanban</h2>
+                <span class="pro-badge">Pro</span>
             </div>
-            <div class="task-column" id="progress">
-                <div class="heading">
-                    <div class="left">In Progress</div>
-                    <div class="right">count</div>
+            <nav class="navigation-section">
+                <a href="#" class="menu" id="board">
+                    <div class="menu-icon"><i class="fa-solid fa-table-cells-large"></i></div><span> Board</span>
+                </a>
+                <a href="#" class="menu" id="my-tasks">
+                    <div class="menu-icon"><i class="fa-solid fa-circle-check"></i></div><span>My Tasks</span>
+                </a>
+                <a href="#" class="menu" id="analytics">
+                    <div class="menu-icon"><i class="fa-solid fa-chart-column"></i></div><span>Analytics</span>
+                </a>
+                <a href="#" class="menu" id="teams">
+                    <div class="menu-icon"><i class="fa-solid fa-users"></i></div><span>Teams</span>
+                </a>
+                <a href="#" class="menu" id="settings">
+                    <div class="menu-icon"><i class="fa-solid fa-gear"></i></div><span>Settings</span>
+                </a>
+            </nav>
+            <div class="upgrade-section">
+                <div class="pro-icon">
+                    <i class="fa-solid fa-rocket"></i>
                 </div>
+                <h4>Upgrade to Pro</h4>
+                <p>Unlock team workspaces,analytics and more.</p>
+                <button class="upgrade-btn">Upgrade Now</button>
             </div>
-            <div class="task-column" id="done">
-                <div class="heading">
-                    <div class="left">Done</div>
-                    <div class="right">count</div>
+        </aside>
+        <section class="kanban-board">
+            <section class="navbar">
+                <div class="nav-left">
+                    <h2>Kanban Board</h2>
+                    <p>Plan,track and manage your tasks efficiently.</p>
+                </div>
+                <div class="nav-right">
+                    <search class="search-bar"><i class="fa-solid fa-magnifying-glass"></i><input type="search"
+                            name="search" class="search" id="search" placeholder="Search Tasks..."></search>
+                    <div class="notification"><i class="fa-solid fa-bell"></i></div>
+                    <div class="user-profile">VS</div>
+                </div>
+            </section>
+            <section class="card-handler">
+                <div class="left-handler">
+                    <a class="handler" href="#"><i class="fa-solid fa-bars-progress"></i>All Tasks</a>
+                    <a class="handler" href="#"><i class="fa-solid fa-user"></i>Mine</a>
+                    <a class="handler" href="#"><i class="fa-solid fa-calendar-days"></i>Due Soon</a>
+                    <a class="handler" href="#"><i class="fa-solid fa-star"></i>High Priority</a>
+                </div>
+                <div class="right-handler">
+                    <a class="handler" id="filer" href="#"><i class="fa-solid fa-filter"></i>Filter</a>
+                    <a class="handler" id="add-new-task-btn"><i class="fa-solid fa-plus"></i>Add Task</a>
+                </div>
+            </section>
+            <section class="board">
+                <div class="task-column" id="todo">
+                    <div class="heading">
+                        <div class="left">TO-DO</div>
+                        <div class="right">count</div>
+                    </div>
+                </div>
+                <div class="task-column" id="progress">
+                    <div class="heading">
+                        <div class="left">In Progress</div>
+                        <div class="right">count</div>
+                    </div>
+                </div>
+                <div class="task-column" id="done">
+                    <div class="heading">
+                        <div class="left">Done</div>
+                        <div class="right">count</div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="modal">
+                <div class="overlay"></div>
+                <div class="add-task-form">
+                    <div class="first-container">
+                        <div class="add-icon">
+                            <i class="fa-solid fa-plus"></i>
+                        </div>
+                        <div class="modal-title">
+                            <h2>Add New Task</h2>
+                            <p>Create a new task in your board.</p>
+                        </div>
+                        <button class="close-modal">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <form>
+                        <div class="form-row form-first-row">
+                            <div class="form-group"><label class="task-label" for="Task Title">Task Title*</label>
+                                <input type="text" id="add-title" placeholder="e.g. Design Landing Page">
+                            </div>
+                            <div class="form-group">
+                                <label for="priority">Priority</label>
+
+                                <select id="priority" name="priority">
+                                    <option value="high">High</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="low">Low</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group"><label for="description">description*</label>
+                            <textarea name="description" id="add-desc"
+                                placeholder="Add task details, requirements or notes..."></textarea>
+                        </div>
+
+                        <div class="form-row form-second-row">
+                            <div class="form-group"><label for="status">Status(Column)</label>
+                                <select id="status" name="status">
+                                    <option value="todo"><i class="fa-solid fa-rectangle-list"></i>To Do</option>
+                                    <option value="progress">In Progress</option>
+                                    <option value="done">Done</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label for="due-date">Due Date</label>
+                                <input type="date" id="due-date" name="dueDate">
+                            </div>
+                            <div class="form-group"> <label for="assignee">Assignee</label>
+                                <select id="assignee" name="assignee">
+                                    <option value="">Assign to...</option>
+                                    <option value="sahil">Sahil</option>
+                                    <option value="john">John</option>
+                                    <option value="Guest">Guest</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-footer">
+                            <button class="cancel-task">Cancel</button>
+                            <button class="add-task">Create Task</button>
+                        </div>
+
+                    </form>
+
+
+
                 </div>
             </div>
         </section>
-        <div class="modal">
-            <div class="bg"></div>
-            <div class="center">
-                <input type="text" id="task-title" placeholder="Enter Task Title">
-                <textarea name="" id="task-desc" placeholder="Enter description"></textarea>
-                <button class="add-task">Add Task</button>
-                  
-            </div>
-        </div>
     </main>
     <script src="script.js"></script>
 </body>

@@ -1,5 +1,4 @@
 let tasksData = {};
-
 const todo = document.querySelector("#todo");
 const progress = document.querySelector("#progress");
 const done = document.querySelector("#done");
@@ -7,8 +6,8 @@ const tasks = document.querySelectorAll(".task");
 const modal = document.querySelector(".modal");
 const columns = [todo, progress, done];
 const addNewTaskbtn = document.querySelector(".add-task");
-const openTaskModal = document.querySelector(".add-new-task-btn");
-const closeTaskModal = document.querySelector(".modal .bg");
+const openTaskModal = document.querySelector("#add-new-task-btn");
+const closeTaskModal = document.querySelector(".modal .overlay");
 const deleteTask = document.querySelector(".task button");
 
 let dragelement = null;
@@ -19,36 +18,30 @@ dragevent(done);
 modalController();
 TaskManagement();
 
-if(localStorage.getItem("tasks")){
-const data = JSON.parse(localStorage.getItem("tasks"));
-console.log(data)
-for(const dt in data){
-  const datas =document.querySelector(`#${dt}`) //for fetch id
-  data[dt].forEach(task=>{
- 
-    const div = document.createElement("div")
-    div.classList.add("task")
-    div.setAttribute("draggable","true") 
+if (localStorage.getItem("tasks")) {
+  const data = JSON.parse(localStorage.getItem("tasks"));
+  console.log(data);
+  for (const dt in data) {
+    const datas = document.querySelector(`#${dt}`); //for fetch id
+    data[dt].forEach((task) => {
+      const div = document.createElement("div");
+      div.classList.add("task");
+      div.setAttribute("draggable", "true");
 
-    div.innerHTML = ` <h2>${task.title}</h2>
+      div.innerHTML = ` <h2>${task.title}</h2>
                     <div>${task.desc}</div>
                     <button>Delete</button>`;
-    todo.appendChild(div);
+      todo.appendChild(div);
 
-    div.addEventListener("drag",(e)=>{
-      dragelement = div;
-    })
-
-  })
-  const tasks = datas.querySelectorAll(".task");
-  const count = datas.querySelector(".right");
-  count.innerText = tasks.length;
+      div.addEventListener("drag", (e) => {
+        dragelement = div;
+      });
+    });
+    const tasks = datas.querySelectorAll(".task");
+    const count = datas.querySelector(".right");
+    count.innerText = tasks.length;
+  }
 }
-
-}
-
-
-
 
 //fetch all tasks and apply event each of task
 
@@ -77,23 +70,23 @@ function dragevent(column) {
   });
   column.addEventListener("drop", (e) => {
     e.preventDefault();
-   
+
     column.appendChild(dragelement);
     column.classList.remove("hover-column");
 
     //count task using loop to use for each TaskColumn
-     columns.forEach((col) => {
+    columns.forEach((col) => {
       const tasks = col.querySelectorAll(".task");
       const count = col.querySelector(".right");
 
-      tasksData[col.id] = Array.from(tasks).map(t => {
+      tasksData[col.id] = Array.from(tasks).map((t) => {
         return {
           title: t.querySelector("h2")?.innerText || "",
-          desc: t.querySelector("p")?.innerText || ""
-        }
-      })
-      
-      localStorage.setItem("tasks",JSON.stringify(tasksData));
+          desc: t.querySelector("p")?.innerText || "",
+        };
+      });
+
+      localStorage.setItem("tasks", JSON.stringify(tasksData));
       count.innerText = tasks.length;
     });
   });
@@ -115,10 +108,8 @@ function TaskManagement() {
   //Task Add Logic
   addNewTaskbtn.addEventListener("click", (e) => {
     e.preventDefault();
-    const taskTitle = document.querySelector("#task-title").value;
-    const taskDesc = document.querySelector("#task-desc").value;
-
- 
+    const taskTitle = document.querySelector("#add-title").value;
+    const taskDesc = document.querySelector("#add-title").value;
 
     //create a Element by DOM
     const div = document.createElement("div");
@@ -139,7 +130,7 @@ function TaskManagement() {
           desc: t.querySelector("p")?.innerText || "",
         };
       });
-      localStorage.setItem("tasks",JSON.stringify(tasksData));
+      localStorage.setItem("tasks", JSON.stringify(tasksData));
       count.innerText = tasks.length;
     });
     div.addEventListener("drag", () => {
